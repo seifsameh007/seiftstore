@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="إضافة رصيد - Seif-T-Store">
+    <title>إضافة رصيد - Seif-T-Store</title>
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <style>
+        .balance-form-section {
+            padding: 80px 0;
+            background-color: var(--background-color);
+        }
+        
+        .balance-form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--dark-background);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .balance-form-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .balance-form-header h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .balance-form-header p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+        
+        .amount-input-group {
+            margin-bottom: 25px;
+        }
+        
+        .amount-input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .amount-input-container {
+            display: flex;
+            align-items: center;
+            border: 2px solid var(--border-color);
+            border-radius: 5px;
+            overflow: hidden;
+            background-color: white;
+        }
+        
+        .dark-theme .amount-input-container {
+            background-color: var(--dark-background);
+            border-color: #444;
+        }
+        
+        .amount-input-container input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            outline: none;
+            font-size: 1.2rem;
+            color: var(--text-color);
+            background-color: transparent;
+        }
+        
+        .amount-input-container .currency {
+            padding: 0 15px;
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+        
+        .predefined-amounts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .amount-btn {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--text-color);
+            border: 1px solid var(--primary-color);
+            border-radius: 5px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .amount-btn:hover, .amount-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .payment-methods {
+            margin-bottom: 30px;
+        }
+        
+        .payment-methods h3 {
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            color: var(--text-color);
+        }
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .payment-option {
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option:hover, .payment-option.active {
+            border-color: var(--primary-color);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+        
+        .payment-option img {
+            height: 30px;
+            width: auto;
+            margin-left: 10px;
+        }
+        
+        .payment-option span {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+        
+        .add-balance-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .add-balance-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .add-balance-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .add-balance-btn i {
+            margin-left: 10px;
+        }
+        
+        .success-message {
+            display: none;
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 1px solid #2ecc71;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            color: #2ecc71;
+        }
+        
+        .dark-theme .success-message {
+            background-color: rgba(46, 204, 113, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .predefined-amounts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .balance-form-container {
+                padding: 20px;
+            }
+            
+            .balance-form-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .amount-input-container input {
+                font-size: 1rem;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body class="dark-theme">
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>Seif-T-Store</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/">الرئيسية</a></li>
+                    <li><a href="/products">المنتجات</a></li>
+                    <li><a href="/team">فريق العمل</a></li>
+                    <li><a href="/warranty">الضمان</a></li>
+                    <li><a href="/downloads">التحميلات</a></li>
+                    <li class="nav-balance">
+                        <a href="/add-balance" class="balance-indicator">
+                            <span class="amount"><span class="balance-amount">0.00</span> جنيه</span>
+                            <span class="add-icon"><i class="fas fa-plus"></i></span>
+                        </a>
+                    </li>
+                    <li><a href="/login" id="navLoginLink">تسجيل الدخول</a></li>
+                </ul>
+            </nav>
+            <div class="theme-switcher">
+                <button id="theme-toggle"><i class="fas fa-moon"></i></button>
+            </div>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>إضافة رصيد</h1>
+            <p>أضف رصيدًا لحسابك للاستمتاع بخدماتنا</p>
+        </div>
+    </section>
+
+    <section class="balance-form-section">
+        <div class="container">
+            <div class="balance-form-container">
+                <div class="balance-form-header">
+                    <h2>شحن الرصيد</h2>
+                    <p>حدد المبلغ الذي ترغب في إضافته إلى حسابك</p>
+                </div>
+                
+                <div class="amount-input-group">
+                    <label for="amount">المبلغ</label>
+                    <div class="amount-input-container">
+                        <input type="number" id="amount" name="amount" placeholder="أدخل المبلغ" min="1" value="100">
+                        <div class="currency">جنيه</div>
+                    </div>
+                </div>
+                
+                <div class="predefined-amounts">
+                    <div class="amount-btn" data-amount="50">50 جنيه</div>
+                    <div class="amount-btn active" data-amount="100">100 جنيه</div>
+                    <div class="amount-btn" data-amount="200">200 جنيه</div>
+                    <div class="amount-btn" data-amount="300">300 جنيه</div>
+                    <div class="amount-btn" data-amount="500">500 جنيه</div>
+                    <div class="amount-btn" data-amount="1000">1000 جنيه</div>
+                </div>
+                
+                <div class="payment-methods">
+                    <h3>اختر طريقة الدفع:</h3>
+                    <div class="payment-options">
+                        <div class="payment-option active" data-method="cashier">
+                            <img src="images/cashier-icon.png" alt="Cashier" onerror="this.src='images/logo.png'">
+                            <span>كاشير</span>
+                        </div>
+                        <!-- يمكن إضافة المزيد من طرق الدفع هنا لاحقًا -->
+                    </div>
+                </div>
+                
+                <button type="button" class="add-balance-btn" id="addBalanceBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    إضافة رصيد
+                </button>
+                
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> تم إضافة الرصيد بنجاح!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>Seif-T-Store</h2>
+                    <p>خدمات سوشيال ميديا وتهكير احترافية</p>
+                </div>
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="products.html">المنتجات</a></li>
+                        <li><a href="team.html">فريق العمل</a></li>
+                        <li><a href="warranty.html">الضمان</a></li>
+                        <li><a href="downloads.html">التحميلات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h3>معلومات التواصل</h3>
+                    <p><i class="fas fa-envelope"></i> seiftstorehelpcenter@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +1 437 374-8688</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/seifsameh007" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/seifsameh007/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/+201007870386" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@seif_sameh_007" target="_blank"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.youtube.com/@Seiftstore" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p>&copy; 2025 Seif-T-Store. جميع الحقوق محفوظة.</p>
+                <p class="developer-credit">Developed By Anas Askar</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/balance.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // عناصر الصفحة
+            const amountInput = document.getElementById('amount');
+            const amountButtons = document.querySelectorAll('.amount-btn');
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const addBalanceBtn = document.getElementById('addBalanceBtn');
+            const successMessage = document.getElementById('successMessage');
+            
+            // التحقق من حالة تسجيل الدخول عن طريق الخادم أولًا
+            fetch('/api/auth/verify-session', {
+                method: 'GET',
+                credentials: 'include',
+                headers: {
+                    'Accept': 'application/json',
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (!data.authenticated) {
+                    // إذا لم يكن المستخدم مسجل الدخول، قم بتوجيهه إلى صفحة تسجيل الدخول
+                    window.location.href = 'login?redirect=add-balance';
+                    return;
+                }
+                
+                // إذا وصلنا إلى هنا، فهذا يعني أن المستخدم مسجل الدخول
+                // يمكننا متابعة إعداد الصفحة
+                setupPage();
+            })
+            .catch(error => {
+                console.error('خطأ في التحقق من المصادقة:', error);
+                // في حالة حدوث خطأ، توجيه المستخدم إلى صفحة تسجيل الدخول للتأكد
+                window.location.href = 'login?redirect=add-balance';
+            });
+            
+            // دالة إعداد الصفحة بعد التأكد من حالة تسجيل الدخول
+            function setupPage() {
+                // تحديد المبلغ المحدد مسبقًا
+                amountButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        // إزالة الكلاس النشط من جميع الأزرار
+                        amountButtons.forEach(btn => btn.classList.remove('active'));
+                        
+                        // إضافة الكلاس النشط للزر المحدد
+                        this.classList.add('active');
+                        
+                        // تعيين القيمة في حقل الإدخال
+                        const amount = this.getAttribute('data-amount');
+                        amountInput.value = amount;
+                    });
+                });
+                
+                // تحديد طريقة الدفع
+                paymentOptions.forEach(option => {
+                    option.addEventListener('click', function() {
+                        // إزالة الكلاس النشط من جميع الخيارات
+                        paymentOptions.forEach(opt => opt.classList.remove('active'));
+                        
+                        // إضافة الكلاس النشط للخيار المحدد
+                        this.classList.add('active');
+                    });
+                });
+                
+                // إضافة مستمع حدث على زر إضافة الرصيد
+                addBalanceBtn.addEventListener('click', function() {
+                    // التحقق من المصادقة مرة أخرى قبل إضافة الرصيد
+                    fetch('/api/auth/verify-session', {
+                        method: 'GET',
+                        credentials: 'include',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest'
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (!data.authenticated) {
+                            // إذا لم يكن المستخدم مسجل الدخول، قم بتوجيهه إلى صفحة تسجيل الدخول
+                            window.location.href = 'login?redirect=add-balance';
+                            return;
+                        }
+                        
+                        // الحصول على المبلغ من حقل الإدخال
+                        const amount = parseFloat(amountInput.value);
+                        
+                        // التحقق من صحة المبلغ
+                        if (isNaN(amount) || amount <= 0) {
+                            alert('يرجى إدخال مبلغ صحيح');
+                            return;
+                        }
+                        
+                        // في الوضع الحقيقي، هنا سيتم التعامل مع بوابة الدفع
+                        // ولكن في هذه المرحلة سنضيف الرصيد مباشرة
+                        
+                        // إضافة الرصيد باستخدام دالة إضافة الرصيد
+                        if (window.balanceManager && typeof window.balanceManager.addBalance === 'function') {
+                            window.balanceManager.addBalance(amount).then(success => {
+                                if (success) {
+                                    // إظهار رسالة النجاح
+                                    successMessage.style.display = 'block';
+                                    
+                                    // إعادة تعيين النموذج
+                                    setTimeout(() => {
+                                        // إخفاء رسالة النجاح بعد 3 ثوانٍ
+                                        successMessage.style.display = 'none';
+                                        
+                                        // توجيه المستخدم إلى الصفحة الرئيسية
+                                        window.location.href = '/';
+                                    }, 2000);
+                                } else {
+                                    alert('حدث خطأ أثناء إضافة الرصيد. يرجى المحاولة مرة أخرى لاحقًا.');
+                                }
+                            });
+                        } else {
+                            alert('حدث خطأ أثناء إضافة الرصيد. يرجى المحاولة مرة أخرى لاحقًا.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('خطأ في التحقق من المصادقة:', error);
+                        alert('حدث خطأ أثناء التحقق من حالة تسجيل الدخول. يرجى تحديث الصفحة والمحاولة مرة أخرى.');
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html> 

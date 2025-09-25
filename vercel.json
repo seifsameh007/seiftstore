@@ -1,0 +1,257 @@
+{
+    "version": 2,
+    "name": "seif-t-store",
+    "builds": [
+      {
+        "src": "server.js",
+        "use": "@vercel/node"
+      },
+      {
+        "src": "**",
+        "use": "@vercel/static"
+      }
+    ],
+    "routes": [
+      {
+        "src": "/api/payments/payment-callback",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/api/auth/logout",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/api/auth/login",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/api/auth/register",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/api/auth/verify",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/api/auth/verify-session",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/api/auth/clear-cookies",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/api/(.*)",
+        "dest": "/server.js",
+        "headers": {
+          "Access-Control-Allow-Credentials": "true",
+          "Access-Control-Allow-Origin": "*",
+          "Access-Control-Allow-Methods": "GET,OPTIONS,PATCH,DELETE,POST,PUT",
+          "Access-Control-Allow-Headers": "X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization"
+        }
+      },
+      {
+        "src": "/login",
+        "dest": "/server.js"
+      },
+      {
+        "src": "/register",
+        "dest": "/server.js"
+      },
+      {
+        "src": "/profile",
+        "dest": "/server.js"
+      },
+      {
+        "src": "/vip",
+        "dest": "/server.js"
+      },
+      {
+        "src": "/add-balance",
+        "dest": "/server.js"
+      },
+      {
+        "src": "/auth",
+        "dest": "/server.js"
+      },
+
+
+
+      {
+        "src": "/products",
+        "dest": "/html/products.html"
+      },
+      {
+        "src": "/payment-result",
+        "dest": "/html/payment-result.html"
+      },
+      {
+        "src": "/payment-failed",
+        "dest": "/html/payment-failed.html"
+      },
+      {
+        "src": "/404",
+        "dest": "/html/404.html"
+      },
+      {
+        "src": "/coming-soon",
+        "dest": "/html/coming-soon.html"
+      },
+      {
+        "src": "/downloads",
+        "dest": "/html/downloads.html"
+      },
+      {
+        "src": "/messages",
+        "dest": "/html/messages.html"
+      },
+      {
+        "src": "/team",
+        "dest": "/html/team.html"
+      },
+      {
+        "src": "/terms",
+        "dest": "/html/terms.html"
+      },
+      {
+        "src": "/warranty",
+        "dest": "/html/warranty.html"
+      },
+      {
+        "src": "/css/(.*)",
+        "dest": "/css/$1",
+        "headers": {
+          "cache-control": "public, max-age=31536000, immutable"
+        }
+      },
+      {
+        "src": "/js/(.*)",
+        "dest": "/js/$1",
+        "headers": {
+          "cache-control": "public, max-age=31536000, immutable"
+        }
+      },
+      {
+        "src": "/images/(.*)",
+        "dest": "/images/$1",
+        "headers": {
+          "cache-control": "public, max-age=31536000, immutable"
+        }
+      },
+      {
+        "src": "/public/(.*)",
+        "dest": "/public/$1",
+        "headers": {
+          "cache-control": "public, max-age=31536000, immutable"
+        }
+      },
+      {
+        "src": "/audio/(.*)",
+        "dest": "/audio/$1",
+        "headers": {
+          "cache-control": "public, max-age=31536000, immutable"
+        }
+      },
+      {
+        "src": "/html/(.*)",
+        "dest": "/html/$1"
+      },
+      {
+        "src": "/data/(.*)",
+        "dest": "/data/$1"
+      },
+      {
+        "src": "/index",
+        "status": 301,
+        "headers": {
+          "Location": "/"
+        }
+      },
+      {
+        "src": "/(.+)\\.html",
+        "status": 301,
+        "headers": {
+          "Location": "/$1"
+        }
+      },
+      {
+        "src": "^/$",
+        "dest": "/html/index.html"
+      },
+      {
+        "src": "/(myorders|admin|admin_tickets|admin_products|product|auth)",
+        "dest": "/html/$1.html"
+      },
+      {
+        "src": "/admin-login",
+        "dest": "/html/admin-login.html"
+      },
+      {
+        "src": "/payment-review",
+        "dest": "/public/payment-review.html"
+      },
+
+      {
+        "handle": "filesystem"
+      },
+      {
+        "src": "/(.*)",
+        "dest": "/server.js"
+      }
+    ],
+    "env": {
+      "NODE_ENV": "production",
+      "MONGODB_URI": "mongodb+srv://sportsmutch:WRNCjnWUxAmdJmSp@dataaaaa.ntmr85q.mongodb.net/?retryWrites=true&w=majority&appName=dataaaaa",
+      "SESSION_SECRET": "seef_store_secret_key_2024",
+      "PORT": "80",
+      "COOKIE_DOMAIN": "",
+      "COOKIE_SECURE": "true",
+      "SESSION_MAX_AGE": "604800000",
+      "TRUST_PROXY": "1",
+      "KASHIER_MERCHANT_ID": "MID-32839-729",
+      "KASHIER_API_KEY": "8428a302-a801-4c0a-b90d-aa4bead0ca06",
+      "KASHIER_SECRET": "8d67b8b72c0b40b1c07b8b5eb6c3f59b$5f3a2c9e1b8d7f6a9c4e2b5d8a1c3e6f9b2a5d8c7f4e1b9c6a3d5f8e2b4a7c9f1d6e3b8a5c2f9e6d4a1c7b3f8e5a2d9c6b4e1a8f7c3d6b2e9a5c8f1b4d7e3a6c9b2f5e8a1d4c7b3f6e9a2c5d8b1f4e7a3c6d9b2e5a8c1f4d7b3e6a9c2f5d8e1b4a7c3f6e9d2b5a8c1e4f7a3d6c9e2b5f8a1c4e7d3b6a9f2c5e8d1b4f7a3e6c9b2d5f8e1a4c7b3f6e9a2c5d8f1b4e7a3c6d9b2e5a8c1f4d7b3e6a9c2f5d8e1b4a7c3f6e9d2b5a8c1e4f7a3d6c9e2b5f8a1c4e7"
+    }
+  }

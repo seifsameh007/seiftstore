@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار البوب آب الجديد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div style="padding: 50px; text-align: center;">
+        <h1>اختبار البوب آب الجديد</h1>
+        
+        <button class="btn btn-primary" onclick="openFollowersPopup()" style="margin: 20px;">
+            <i class="fas fa-users"></i>
+            اختبار بوب آب المتابعين
+        </button>
+        
+        <button class="btn btn-primary" onclick="openBalancePopup()" style="margin: 20px;">
+            <i class="fab fa-apple"></i>
+            اختبار بوب آب رصيد Apple
+        </button>
+        
+        <button class="btn btn-primary" onclick="openYoutubePopup()" style="margin: 20px;">
+            <i class="fab fa-youtube"></i>
+            اختبار بوب آب يوتيوب
+        </button>
+        
+        <button class="btn btn-primary" onclick="openWindowsPopup()" style="margin: 20px;">
+            <i class="fab fa-windows"></i>
+            اختبار بوب آب ويندوز
+        </button>
+        
+        <br><br>
+        <h2>🎉 النتيجة النهائية:</h2>
+        <p>✅ تصميم نظيف على طراز Odoo</p>
+        <p>✅ مؤشر كمية تفاعلي مع أزرار + و -</p>
+        <p>✅ Range Slider لاختيار الكمية</p>
+        <p>✅ باقات مقترحة مع خصومات تدريجية</p>
+        <p>✅ تسعير ديناميكي يتحدث حسب الكمية</p>
+        <p>✅ تأثيرات مرئية ناعمة</p>
+        <p>✅ دعم الدارك ثيم</p>
+        <p>✅ تصميم متجاوب للموبايل</p>
+        <p><strong>✅ تم حذف البوب آب القديمة نهائياً!</strong></p>
+        <p><strong>✅ نظام طلبات موحد وسلس!</strong></p>
+    </div>
+
+    <!-- New Odoo-Style Popup for Social Followers -->
+    <div class="package-popup-overlay" id="social-popup">
+        <div class="package-popup-container">
+            <div class="package-popup-header">
+                <h3><i class="fas fa-users"></i> خدمة زيادة المتابعين</h3>
+                <button class="package-popup-close" onclick="closeFollowersPopup()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="package-popup-content">
+                <div class="package-popup-product-info">
+                    <img src="images/mockup.png" alt="خدمة المتابعين" style="width: 80px; height: 80px;">
+                    <div class="package-popup-product-details">
+                        <h4>زيادة متابعين إنستجرام</h4>
+                        <p>متابعين حقيقيين ومتفاعلين مع ضمان عدم النقصان</p>
+                    </div>
+                </div>
+
+                <!-- Quantity Selector Section -->
+                <div class="quantity-selector-section">
+                    <div class="quantity-selector-header">
+                        <i class="fas fa-calculator"></i>
+                        <h4>حدد الكمية المطلوبة</h4>
+                    </div>
+                    
+                    <div class="quantity-controls">
+                        <div class="quantity-input-group">
+                            <button class="quantity-btn" id="decreaseFollowers" type="button">-</button>
+                            <input type="number" class="quantity-input" id="followersQuantity" value="100" min="100" max="10000" step="50">
+                            <button class="quantity-btn" id="increaseFollowers" type="button">+</button>
+                        </div>
+                        <div class="quantity-info">
+                            <div class="quantity-label">السعر لكل متابع: 0.35 ج.م</div>
+                            <div class="quantity-price" id="followersPrice">35 ج.م</div>
+                        </div>
+                    </div>
+
+                    <!-- Range Slider -->
+                    <div class="quantity-range-container">
+                        <input type="range" class="quantity-range" id="followersRange" min="100" max="10000" value="100" step="50">
+                        <div class="range-labels">
+                            <span>100</span>
+                            <span>10000+</span>
+                        </div>
+                    </div>
+
+                    <!-- Preset Packages -->
+                    <div class="preset-packages">
+                        <div class="preset-packages-header">الباقات المقترحة (مع خصومات):</div>
+                        <div class="preset-packages-grid">
+                            <div class="preset-package" data-quantity="100" data-price="35" data-original="35">
+                                <div class="preset-quantity">100 متابع</div>
+                                <div class="preset-price">35 ج.م</div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="500" data-price="150" data-original="175">
+                                <div class="preset-discount-badge">15%</div>
+                                <div class="preset-quantity">500 متابع</div>
+                                <div class="preset-price">150 ج.م <span class="preset-original-price">175 ج.م</span></div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="1000" data-price="280" data-original="350">
+                                <div class="preset-discount-badge">20%</div>
+                                <div class="preset-quantity">1000 متابع</div>
+                                <div class="preset-price">280 ج.م <span class="preset-original-price">350 ج.م</span></div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="2500" data-price="650" data-original="875">
+                                <div class="preset-discount-badge">25%</div>
+                                <div class="preset-quantity">2500 متابع</div>
+                                <div class="preset-price">650 ج.م <span class="preset-original-price">875 ج.م</span></div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="5000" data-price="1200" data-original="1750">
+                                <div class="preset-discount-badge">30%</div>
+                                <div class="preset-quantity">5000 متابع</div>
+                                <div class="preset-price">1200 ج.م <span class="preset-original-price">1750 ج.م</span></div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="10000" data-price="2100" data-original="3500">
+                                <div class="preset-discount-badge">40%</div>
+                                <div class="preset-quantity">10000 متابع</div>
+                                <div class="preset-price">2100 ج.م <span class="preset-original-price">3500 ج.م</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Price Display -->
+                    <div class="total-price-display">
+                        <div class="total-price-label">إجمالي المبلغ:</div>
+                        <div class="total-price-amount" id="totalFollowersPrice">35<span class="total-price-currency">ج.م</span></div>
+                    </div>
+                </div>
+
+                <div class="package-popup-footer">
+                    <button class="btn btn-outline" onclick="closeFollowersPopup()">إلغاء</button>
+                    <button class="btn btn-primary" onclick="orderCustomFollowers()">
+                        <i class="fas fa-shopping-cart"></i>
+                        اطلب الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Apple iTunes Balance Popup -->
+    <div class="package-popup-overlay" id="apple-popup">
+        <div class="package-popup-container">
+            <div class="package-popup-header">
+                <h3><i class="fab fa-apple"></i> شحن رصيد Apple iTunes</h3>
+                <button class="package-popup-close" onclick="closeBalancePopup()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="package-popup-content">
+                <div class="package-popup-product-info">
+                    <img src="images/appel.webp" alt="Apple iTunes" style="width: 80px; height: 80px;">
+                    <div class="package-popup-product-details">
+                        <h4>شحن رصيد Apple iTunes & App Store</h4>
+                        <p>رصيد فوري صالح لجميع التطبيقات والألعاب والموسيقى</p>
+                    </div>
+                </div>
+
+                <!-- Quantity Selector Section -->
+                <div class="quantity-selector-section">
+                    <div class="quantity-selector-header">
+                        <i class="fas fa-dollar-sign"></i>
+                        <h4>حدد المبلغ المطلوب (بالدولار)</h4>
+                    </div>
+                    
+                    <div class="quantity-controls">
+                        <div class="quantity-input-group">
+                            <button class="quantity-btn" id="decreaseBalance" type="button">-</button>
+                            <input type="number" class="quantity-input" id="balanceQuantity" value="10" min="5" max="500" step="5">
+                            <button class="quantity-btn" id="increaseBalance" type="button">+</button>
+                        </div>
+                        <div class="quantity-info">
+                            <div class="quantity-label">السعر لكل دولار: 13.5 ج.م</div>
+                            <div class="quantity-price" id="balancePrice">135 ج.م</div>
+                        </div>
+                    </div>
+
+                    <!-- Range Slider -->
+                    <div class="quantity-range-container">
+                        <input type="range" class="quantity-range" id="balanceRange" min="5" max="500" value="10" step="5">
+                        <div class="range-labels">
+                            <span>5$</span>
+                            <span>500$</span>
+                        </div>
+                    </div>
+
+                    <!-- Preset Packages -->
+                    <div class="preset-packages">
+                        <div class="preset-packages-header">الباقات المقترحة (مع خصومات):</div>
+                        <div class="preset-packages-grid">
+                            <div class="preset-package" data-quantity="10" data-price="135" data-original="135">
+                                <div class="preset-quantity">10$</div>
+                                <div class="preset-price">135 ج.م</div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="25" data-price="320" data-original="338">
+                                <div class="preset-discount-badge">5%</div>
+                                <div class="preset-quantity">25$</div>
+                                <div class="preset-price">320 ج.م <span class="preset-original-price">338 ج.م</span></div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="50" data-price="620" data-original="675">
+                                <div class="preset-discount-badge">8%</div>
+                                <div class="preset-quantity">50$</div>
+                                <div class="preset-price">620 ج.م <span class="preset-original-price">675 ج.م</span></div>
+                            </div>
+                            <div class="preset-package discount" data-quantity="100" data-price="1200" data-original="1350">
+                                <div class="preset-discount-badge">11%</div>
+                                <div class="preset-quantity">100$</div>
+                                <div class="preset-price">1200 ج.م <span class="preset-original-price">1350 ج.م</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Total Price Display -->
+                    <div class="total-price-display">
+                        <div class="total-price-label">إجمالي المبلغ:</div>
+                        <div class="total-price-amount" id="totalBalancePrice">135<span class="total-price-currency">ج.م</span></div>
+                    </div>
+                </div>
+
+                <div class="package-popup-footer">
+                    <button class="btn btn-outline" onclick="closeBalancePopup()">إلغاء</button>
+                    <button class="btn btn-primary" onclick="orderCustomBalance()">
+                        <i class="fas fa-shopping-cart"></i>
+                        اطلب الآن
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quantity Controls for Followers
+        function initializeQuantityControls() {
+            const quantityInput = document.getElementById('followersQuantity');
+            const quantityRange = document.getElementById('followersRange');
+            const priceDisplay = document.getElementById('followersPrice');
+            const totalPriceDisplay = document.getElementById('totalFollowersPrice');
+            const decreaseBtn = document.getElementById('decreaseFollowers');
+            const increaseBtn = document.getElementById('increaseFollowers');
+            const presetPackages = document.querySelectorAll('#social-popup .preset-package');
+            
+            const basePrice = 0.35;
+            const minQuantity = 100;
+            const maxQuantity = 10000;
+
+            function updatePrice(quantity) {
+                let finalPrice = quantity * basePrice;
+                
+                if (quantity >= 10000) {
+                    finalPrice = finalPrice * 0.6; // 40% discount
+                } else if (quantity >= 5000) {
+                    finalPrice = finalPrice * 0.7; // 30% discount
+                } else if (quantity >= 2500) {
+                    finalPrice = finalPrice * 0.75; // 25% discount
+                } else if (quantity >= 1000) {
+                    finalPrice = finalPrice * 0.8; // 20% discount
+                } else if (quantity >= 500) {
+                    finalPrice = finalPrice * 0.85; // 15% discount
+                }
+                
+                finalPrice = Math.round(finalPrice);
+                
+                totalPriceDisplay.classList.add('updating');
+                setTimeout(() => totalPriceDisplay.classList.remove('updating'), 300);
+                
+                priceDisplay.textContent = finalPrice + ' ج.م';
+                totalPriceDisplay.innerHTML = finalPrice + '<span class="total-price-currency">ج.م</span>';
+                
+                decreaseBtn.disabled = quantity <= minQuantity;
+                increaseBtn.disabled = quantity >= maxQuantity;
+            }
+
+            function updateQuantity(newQuantity) {
+                newQuantity = Math.max(minQuantity, Math.min(maxQuantity, newQuantity));
+                quantityInput.value = newQuantity;
+                quantityRange.value = newQuantity;
+                updatePrice(newQuantity);
+                
+                presetPackages.forEach(pkg => {
+                    pkg.classList.remove('selected');
+                    if (parseInt(pkg.dataset.quantity) === newQuantity) {
+                        pkg.classList.add('selected');
+                    }
+                });
+            }
+
+            decreaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value) || minQuantity;
+                updateQuantity(currentValue - 50);
+            });
+
+            increaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value) || minQuantity;
+                updateQuantity(currentValue + 50);
+            });
+
+            quantityInput.addEventListener('input', (e) => {
+                updateQuantity(parseInt(e.target.value) || minQuantity);
+            });
+
+            quantityRange.addEventListener('input', (e) => {
+                updateQuantity(parseInt(e.target.value));
+            });
+
+            presetPackages.forEach(pkg => {
+                pkg.addEventListener('click', () => {
+                    const quantity = parseInt(pkg.dataset.quantity);
+                    updateQuantity(quantity);
+                });
+            });
+
+            updateQuantity(minQuantity);
+        }
+
+        // Balance Controls for Apple iTunes
+        function initializeBalanceControls() {
+            const quantityInput = document.getElementById('balanceQuantity');
+            const quantityRange = document.getElementById('balanceRange');
+            const priceDisplay = document.getElementById('balancePrice');
+            const totalPriceDisplay = document.getElementById('totalBalancePrice');
+            const decreaseBtn = document.getElementById('decreaseBalance');
+            const increaseBtn = document.getElementById('increaseBalance');
+            const presetPackages = document.querySelectorAll('#apple-popup .preset-package');
+            
+            const basePrice = 13.5;
+            const minQuantity = 5;
+            const maxQuantity = 500;
+
+            function updatePrice(quantity) {
+                let finalPrice = quantity * basePrice;
+                
+                if (quantity >= 500) {
+                    finalPrice = finalPrice * 0.8; // 20% discount
+                } else if (quantity >= 250) {
+                    finalPrice = finalPrice * 0.85; // 15% discount
+                } else if (quantity >= 100) {
+                    finalPrice = finalPrice * 0.89; // 11% discount
+                } else if (quantity >= 50) {
+                    finalPrice = finalPrice * 0.92; // 8% discount
+                } else if (quantity >= 25) {
+                    finalPrice = finalPrice * 0.95; // 5% discount
+                }
+                
+                finalPrice = Math.round(finalPrice);
+                
+                totalPriceDisplay.classList.add('updating');
+                setTimeout(() => totalPriceDisplay.classList.remove('updating'), 300);
+                
+                priceDisplay.textContent = finalPrice + ' ج.م';
+                totalPriceDisplay.innerHTML = finalPrice + '<span class="total-price-currency">ج.م</span>';
+                
+                decreaseBtn.disabled = quantity <= minQuantity;
+                increaseBtn.disabled = quantity >= maxQuantity;
+            }
+
+            function updateQuantity(newQuantity) {
+                newQuantity = Math.max(minQuantity, Math.min(maxQuantity, newQuantity));
+                quantityInput.value = newQuantity;
+                quantityRange.value = newQuantity;
+                updatePrice(newQuantity);
+                
+                presetPackages.forEach(pkg => {
+                    pkg.classList.remove('selected');
+                    if (parseInt(pkg.dataset.quantity) === newQuantity) {
+                        pkg.classList.add('selected');
+                    }
+                });
+            }
+
+            decreaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value) || minQuantity;
+                updateQuantity(currentValue - 5);
+            });
+
+            increaseBtn.addEventListener('click', () => {
+                const currentValue = parseInt(quantityInput.value) || minQuantity;
+                updateQuantity(currentValue + 5);
+            });
+
+            quantityInput.addEventListener('input', (e) => {
+                updateQuantity(parseInt(e.target.value) || minQuantity);
+            });
+
+            quantityRange.addEventListener('input', (e) => {
+                updateQuantity(parseInt(e.target.value));
+            });
+
+            presetPackages.forEach(pkg => {
+                pkg.addEventListener('click', () => {
+                    const quantity = parseInt(pkg.dataset.quantity);
+                    updateQuantity(quantity);
+                });
+            });
+
+            updateQuantity(10);
+        }
+
+        // Open/Close functions
+        function openFollowersPopup() {
+            const popup = document.getElementById('social-popup');
+            popup.classList.add('active');
+            setTimeout(initializeQuantityControls, 100);
+        }
+
+        function closeFollowersPopup() {
+            const popup = document.getElementById('social-popup');
+            popup.classList.remove('active');
+        }
+
+        function openBalancePopup() {
+            const popup = document.getElementById('apple-popup');
+            popup.classList.add('active');
+            setTimeout(initializeBalanceControls, 100);
+        }
+
+        function closeBalancePopup() {
+            const popup = document.getElementById('apple-popup');
+            popup.classList.remove('active');
+        }
+
+        function orderCustomFollowers() {
+            const quantity = document.getElementById('followersQuantity').value;
+            const price = document.getElementById('totalFollowersPrice').textContent.replace(' ج.م', '');
+            alert(`تم طلب ${quantity} متابع بسعر ${price} ج.م`);
+            closeFollowersPopup();
+        }
+
+        function orderCustomBalance() {
+            const quantity = document.getElementById('balanceQuantity').value;
+            const price = document.getElementById('totalBalancePrice').textContent.replace(' ج.م', '');
+            alert(`تم طلب ${quantity}$ رصيد Apple بسعر ${price} ج.م`);
+            closeBalancePopup();
+        }
+
+        // Close popup when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('package-popup-overlay')) {
+                e.target.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
